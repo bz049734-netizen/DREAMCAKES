@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Cakes — Handcrafted with Love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --rose:    #E8A0A0;
+  --rose-d:  #C97070;
+  --rose-l:  #F5D5D5;
+  --blush:   #FAF0EE;
+  --cream:   #FDFAF7;
+  --caramel: #C4956A;
+  --caramel-l: #E8C9A8;
+  --brown:   #5C3D2E;
+  --sage:    #B5C4B1;
+  --sage-l:  #E2EBE0;
+  --text:    #3A2A25;
+  --muted:   #9A7E77;
+  --border:  rgba(196,149,106,0.18);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--rose-d);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.08s, width 0.2s, height 0.2s, background 0.2s;
+}
+.cursor-ring {
+  width: 32px; height: 32px;
+  border: 1px solid var(--rose-d);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.18s, opacity 0.2s;
+}
+body:hover .cursor { opacity: 1; }
+
+/* — FLOATING DECORATIONS — */
+.deco {
+  position: fixed; pointer-events: none; z-index: 0;
+  font-size: 1.4rem; opacity: 0.07;
+  animation: floatDeco linear infinite;
+}
+@keyframes floatDeco {
+  0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.07; }
+  90%  { opacity: 0.07; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* — NAV — */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  padding: 1.4rem 5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(253,250,247,0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s;
+}
+.nav-logo {
+  display: flex; flex-direction: column; line-height: 1;
+}
+.nav-logo-main {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 600;
+  color: var(--brown); letter-spacing: 0.04em;
+}
+.nav-logo-sub {
+  font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--caramel); margin-top: 2px;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+.nav-links a {
+  text-decoration: none; color: var(--muted);
+  font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+  transition: color 0.3s; font-weight: 400;
+}
+.nav-links a:hover { color: var(--brown); }
+.nav-cta {
+  background: var(--rose) !important;
+  color: var(--brown) !important;
+  padding: 0.55rem 1.4rem;
+  border-radius: 50px !important;
+  letter-spacing: 0.1em !important;
+  transition: background 0.3s !important;
+}
+.nav-cta:hover { background: var(--rose-d) !important; color: #fff !important; }
+
+/* — HERO — */
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 5rem;
+  position: relative; overflow: hidden;
+  background: var(--blush);
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -200px; right: -200px;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, var(--rose-l) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: -150px; left: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, var(--caramel-l) 0%, transparent 70%);
+  border-radius: 50%; opacity: 0.4;
+}
+.hero-left { position: relative; z-index: 2; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--caramel); margin-bottom: 2rem;
+}
+.hero-tag::before, .hero-tag::after {
+  content: '✦'; font-size: 0.5rem;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.2rem, 6vw, 5.2rem);
+  font-weight: 300; line-height: 1.08;
+  color: var(--brown); letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
+}
+.hero h1 em {
+  font-style: italic; font-weight: 600;
+  color: var(--rose-d);
+}
+.hero-desc {
+  font-size: 1rem; line-height: 1.85;
+  color: var(--muted); max-width: 420px;
+  margin-bottom: 3rem;
+}
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+.btn-pink {
+  padding: 0.9rem 2rem;
+  background: var(--rose-d);
+  color: #fff;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.78rem; font-weight: 400;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 50px;
+  border: none; cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+.btn-pink:hover { background: #B86060; transform: translateY(-2px); }
+.btn-ghost {
+  padding: 0.9rem 2rem;
+  border: 1px solid var(--caramel);
+  color: var(--brown);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.78rem; font-weight: 400;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 50px;
+  transition: background 0.3s, color 0.3s;
+}
+.btn-ghost:hover { background: var(--caramel); color: #fff; }
+
+/* — HERO RIGHT (cake illustration) — */
+.hero-right {
+  position: relative; z-index: 2;
+  display: flex; justify-content: center; align-items: center;
+}
+.cake-stage {
+  width: 420px; height: 480px;
+  position: relative;
+}
+.cake-plate {
+  position: absolute; bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 320px; height: 28px;
+  background: var(--caramel-l);
+  border-radius: 50%;
+  box-shadow: 0 8px 30px rgba(196,149,106,0.25);
+}
+.cake-body {
+  position: absolute; bottom: 20px; left: 50%;
+  transform: translateX(-50%);
+  animation: floatCake 4s ease-in-out infinite;
+}
+@keyframes floatCake { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-12px)} }
+.tier {
+  position: relative; margin: 0 auto;
+  border-radius: 6px 6px 2px 2px;
+}
+.tier-3 {
+  width: 210px; height: 90px;
+  background: linear-gradient(135deg, #F9E8E8 0%, #F2D0CF 60%, #ECC0BF 100%);
+  border-radius: 6px 6px 2px 2px;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.tier-2 {
+  width: 155px; height: 80px;
+  background: linear-gradient(135deg, #FDF4F0 0%, #F5DDD8 60%, #EEC9C2 100%);
+  margin: 0 auto;
+  border-radius: 6px 6px 2px 2px;
+}
+.tier-1 {
+  width: 100px; height: 70px;
+  background: linear-gradient(135deg, #FFF8F5 0%, #FAE9E4 60%, #F2D5CC 100%);
+  margin: 0 auto;
+  border-radius: 6px 6px 2px 2px;
+  position: relative;
+}
+.cake-top {
+  position: absolute; top: -40px; left: 50%;
+  transform: translateX(-50%);
+}
+.candle {
+  width: 6px; height: 30px;
+  background: var(--sage);
+  margin: 0 auto; border-radius: 3px;
+  position: relative;
+}
+.flame {
+  width: 8px; height: 14px;
+  background: #FFB347;
+  border-radius: 50% 50% 40% 40%;
+  position: absolute; top: -12px; left: -1px;
+  animation: flicker 0.8s ease-in-out infinite alternate;
+}
+@keyframes flicker { from{transform:scaleY(1) skewX(0deg)} to{transform:scaleY(0.85) skewX(3deg)} }
+.frosting {
+  position: absolute; top: -8px; left: 0; right: 0;
+  height: 16px; overflow: hidden;
+}
+.frosting-wave {
+  width: 100%; height: 100%;
+  background: #fff;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.drips {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; justify-content: space-around; padding: 0 10px;
+}
+.drip {
+  width: 6px;
+  background: #fff;
+  border-radius: 0 0 4px 4px;
+}
+.tier-badge {
+  position: absolute;
+  background: rgba(255,255,255,0.85);
+  border-radius: 50px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.65rem; letter-spacing: 0.12em;
+  color: var(--brown); font-weight: 400;
+  text-transform: uppercase;
+  animation: badgePulse 3s ease-in-out infinite;
+}
+@keyframes badgePulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.04)} }
+.badge-1 { top: 50%; left: -90px; transform: translateY(-50%); }
+.badge-2 { top: 30%; right: -80px; }
+.badge-3 { bottom: 20%; right: -75px; }
+.sparkle {
+  position: absolute; font-size: 1.4rem;
+  animation: sparkSpin 3s ease-in-out infinite;
+}
+@keyframes sparkSpin { 0%,100%{transform:rotate(0deg) scale(1)} 50%{transform:rotate(180deg) scale(1.2)} }
+.sp1 { top: 30px; right: 30px; }
+.sp2 { bottom: 80px; left: 10px; animation-delay: 1s; }
+.sp3 { top: 120px; left: 30px; animation-delay: 0.5s; font-size: 1rem; }
+
+/* — MARQUEE — */
+.marquee-bar {
+  background: var(--rose-d);
+  color: #fff;
+  padding: 0.85rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-track {
+  display: inline-flex; gap: 3rem;
+  animation: marquee 18s linear infinite;
+}
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.marquee-item {
+  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 1rem;
+}
+.marquee-dot { width: 4px; height: 4px; background: rgba(255,255,255,0.5); border-radius: 50%; }
+
+/* — SECTION COMMON — */
+.section { padding: 7rem 5rem; }
+.section-label {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--caramel); margin-bottom: 1rem;
+}
+.section-label::before { content: ''; display: block; width: 28px; height: 1px; background: var(--caramel); }
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 300; color: var(--brown); line-height: 1.1;
+}
+.section-title em { font-style: italic; color: var(--rose-d); }
+
+/* — SPECIALTIES — */
+.specialties { background: var(--cream); }
+.spec-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 4rem;
+}
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.spec-card {
+  background: var(--blush);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.2rem 1.8rem;
+  text-align: center;
+  position: relative; overflow: hidden;
+  transition: transform 0.35s, box-shadow 0.35s;
+}
+.spec-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(196,149,106,0.15); }
+.spec-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rose-l), var(--rose-d));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.35s;
+}
+.spec-card:hover::before { transform: scaleX(1); }
+.spec-emoji {
+  font-size: 2.8rem; margin-bottom: 1rem;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+}
+.spec-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 600; color: var(--brown);
+  margin-bottom: 0.6rem;
+}
+.spec-card p { font-size: 0.82rem; line-height: 1.65; color: var(--muted); }
+.spec-tag {
+  display: inline-block; margin-top: 1rem;
+  font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--rose-d); background: var(--rose-l);
+  padding: 0.25rem 0.7rem; border-radius: 50px;
+}
+
+/* — GALLERY GRID — */
+.gallery-section { background: var(--blush); }
+.gallery-grid {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 200px 200px 200px;
+  gap: 12px;
+}
+.gallery-item {
+  border-radius: 16px;
+  overflow: hidden; position: relative;
+  display: flex; align-items: flex-end;
+  transition: transform 0.35s;
+}
+.gallery-item:hover { transform: scale(1.02); z-index: 2; }
+.gi-1 { grid-column: 1/5; grid-row: 1/3; }
+.gi-2 { grid-column: 5/8; grid-row: 1/2; }
+.gi-3 { grid-column: 8/13; grid-row: 1/3; }
+.gi-4 { grid-column: 5/8; grid-row: 2/3; }
+.gi-5 { grid-column: 1/5; grid-row: 3/4; }
+.gi-6 { grid-column: 5/9; grid-row: 3/4; }
+.gi-7 { grid-column: 9/13; grid-row: 3/4; }
+
+.cake-visual {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.cv-1 { background: linear-gradient(135deg, #F9D8D8 0%, #F0B5B5 100%); }
+.cv-2 { background: linear-gradient(135deg, #F5E6D5 0%, #E8C9A0 100%); }
+.cv-3 { background: linear-gradient(135deg, #D8EAD8 0%, #B5D4B5 100%); }
+.cv-4 { background: linear-gradient(135deg, #EAD8F0 0%, #C9A8DC 100%); }
+.cv-5 { background: linear-gradient(135deg, #D8E8F0 0%, #A8C8DC 100%); }
+.cv-6 { background: linear-gradient(135deg, #F0EAD8 0%, #DCC8A0 100%); }
+.cv-7 { background: linear-gradient(135deg, #F0D8E8 0%, #DCA8C8 100%); }
+
+.cake-emoji-big { font-size: 3.5rem; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15)); }
+.cake-emoji-big.xl { font-size: 5rem; }
+.gallery-label {
+  position: absolute; bottom: 12px; left: 14px; right: 14px;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(6px);
+  border-radius: 10px;
+  padding: 0.5rem 0.8rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.gallery-label span { font-size: 0.78rem; color: var(--brown); font-weight: 400; }
+.gallery-label small { font-size: 0.68rem; color: var(--caramel); letter-spacing: 0.08em; }
+
+/* — PROCESS — */
+.process { background: var(--cream); }
+.process-steps {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0; margin-top: 4rem;
+  position: relative;
+}
+.process-steps::before {
+  content: '';
+  position: absolute; top: 36px; left: 12%; right: 12%;
+  height: 1px; background: var(--border);
+}
+.step {
+  text-align: center; padding: 0 1.5rem;
+  position: relative;
+}
+.step-num {
+  width: 72px; height: 72px;
+  background: var(--blush);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 600; color: var(--rose-d);
+  position: relative; z-index: 2; background: var(--cream);
+  transition: background 0.3s, border-color 0.3s;
+}
+.step:hover .step-num { background: var(--rose-l); border-color: var(--rose-d); }
+.step-icon { font-size: 1.3rem; margin-bottom: 0.6rem; display: block; }
+.step h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 600; color: var(--brown);
+  margin-bottom: 0.5rem;
+}
+.step p { font-size: 0.82rem; line-height: 1.65; color: var(--muted); }
+
+/* — TESTIMONIALS — */
+.testimonials { background: var(--blush); }
+.test-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem; margin-top: 3.5rem;
+}
+.test-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem;
+  transition: transform 0.3s;
+}
+.test-card:hover { transform: translateY(-4px); }
+.stars { color: #F4B942; font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 0.1em; }
+.test-card p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem; font-style: italic;
+  line-height: 1.7; color: var(--brown);
+  margin-bottom: 1.5rem;
+}
+.test-author { display: flex; align-items: center; gap: 0.8rem; }
+.test-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--rose-l);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+.test-name { font-size: 0.82rem; font-weight: 500; color: var(--brown); }
+.test-loc { font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
+
+/* — CONTACT — */
+.contact { background: var(--brown); color: #fff; }
+.contact .section-label { color: var(--caramel-l); }
+.contact .section-label::before { background: var(--caramel-l); }
+.contact .section-title { color: #fff; }
+.contact .section-title em { color: var(--rose-l); }
+.contact-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; margin-top: 4rem;
+}
+.contact-left p { color: rgba(255,255,255,0.65); font-size: 1rem; line-height: 1.8; margin-top: 1.5rem; }
+.contact-cards { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2.5rem; }
+.contact-card {
+  display: flex; align-items: center; gap: 1rem;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+.contact-card:hover { background: rgba(255,255,255,0.1); }
+.cc-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+}
+.cc-text { flex: 1; }
+.cc-text span { display: block; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 2px; }
+.cc-text p { font-size: 0.9rem; color: #fff; }
+
+.order-form {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px; padding: 2.5rem;
+}
+.order-form h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 400; color: #fff;
+  margin-bottom: 2rem;
+}
+.fgroup { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+.fgroup label { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+.fgroup input, .fgroup select, .fgroup textarea {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  color: #fff;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.9rem; font-weight: 300;
+  outline: none;
+  resize: none;
+  transition: border-color 0.3s;
+}
+.fgroup input::placeholder, .fgroup textarea::placeholder { color: rgba(255,255,255,0.3); }
+.fgroup input:focus, .fgroup select:focus, .fgroup textarea:focus { border-color: var(--rose); }
+.fgroup select option { background: var(--brown); }
+.frow { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* — FOOTER — */
+footer {
+  background: #2A1A13;
+  padding: 4rem 5rem 2rem;
+}
+.footer-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 4rem; padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.footer-brand .logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 600;
+  color: var(--rose-l); margin-bottom: 0.4rem;
+}
+.footer-brand .tagline {
+  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+}
+.footer-brand p {
+  margin-top: 1.2rem; font-size: 0.85rem;
+  color: rgba(255,255,255,0.4); line-height: 1.75;
+}
+.footer-col h4 {
+  font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); margin-bottom: 1.2rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+.footer-col a { text-decoration: none; font-size: 0.85rem; color: rgba(255,255,255,0.55); transition: color 0.3s; }
+.footer-col a:hover { color: var(--rose-l); }
+.footer-bottom {
+  padding-top: 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-bottom p { font-size: 0.75rem; color: rgba(255,255,255,0.25); }
+.social-links { display: flex; gap: 0.8rem; }
+.social-link {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; font-size: 0.85rem;
+  transition: background 0.3s;
+}
+.social-link:hover { background: var(--rose-d); }
+
+/* — REVEAL — */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.up { opacity: 1; transform: translateY(0); }
+
+/* — RESPONSIVE — */
+@media (max-width: 960px) {
+  nav { padding: 1.2rem 2rem; }
+  .nav-links li:not(:last-child) { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 6rem 2rem 4rem; text-align: center; }
+  .hero-right { margin-top: 3rem; }
+  .cake-stage { width: 300px; height: 360px; }
+  .tier-3 { width: 170px; height: 70px; }
+  .tier-2 { width: 125px; height: 65px; }
+  .tier-1 { width: 82px; height: 55px; }
+  .hero-btns { justify-content: center; }
+  .spec-grid { grid-template-columns: repeat(2, 1fr); }
+  .spec-header { flex-direction: column; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gi-1,.gi-2,.gi-3,.gi-4,.gi-5,.gi-6,.gi-7 { grid-column: auto; grid-row: auto; }
+  .process-steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .process-steps::before { display: none; }
+  .test-grid { grid-template-columns: 1fr; }
+  .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .section { padding: 5rem 2rem; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  footer { padding: 3rem 2rem 2rem; }
+  body { cursor: auto; }
+  .cursor, .cursor-ring { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curR"></div>
+
+<!-- FLOATING DECO -->
+<div class="deco" style="left:8%;animation-duration:22s;animation-delay:0s;">🌸</div>
+<div class="deco" style="left:25%;animation-duration:18s;animation-delay:4s;">✨</div>
+<div class="deco" style="left:65%;animation-duration:26s;animation-delay:2s;">🌸</div>
+<div class="deco" style="left:82%;animation-duration:20s;animation-delay:7s;">✦</div>
+<div class="deco" style="left:45%;animation-duration:24s;animation-delay:10s;">🌸</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">
+    <div class="nav-logo-main">Dream Cakes</div>
+    <div class="nav-logo-sub">Handcrafted with love</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#specialties">Cakes</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Order Now</a></li>
+    <li><a href="https://www.instagram.com/dream_cakess22" target="_blank" class="nav-cta">📸 Instagram</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag">Custom Cakes · Baked Fresh Daily</div>
+    <h1>Every Slice<br>Tells a <em>Sweet Story</em></h1>
+    <p class="hero-desc">
+      Handcrafted custom cakes for weddings, birthdays, and every celebration worth remembering. Made with love, designed to impress.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-pink">Order Your Cake</a>
+      <a href="#gallery" class="btn-ghost">See Our Work</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="cake-stage">
+      <!-- Floating sparkles -->
+      <div class="sparkle sp1">✨</div>
+      <div class="sparkle sp2">🌸</div>
+      <div class="sparkle sp3">✦</div>
+      <!-- Badges -->
+      <div class="tier-badge badge-1">Fresh Daily</div>
+      <div class="tier-badge badge-2">Custom Design</div>
+      <div class="tier-badge badge-3">Made with Love ♥</div>
+      <!-- Cake SVG-ish -->
+      <div class="cake-body">
+        <!-- Tier 1 (top) -->
+        <div class="tier-1">
+          <div class="cake-top">
+            <div class="candle"><div class="flame"></div></div>
+          </div>
+          <div class="frosting"><div class="frosting-wave"></div></div>
+          <div class="drips">
+            <div class="drip" style="height:14px"></div>
+            <div class="drip" style="height:20px"></div>
+            <div class="drip" style="height:10px"></div>
+            <div class="drip" style="height:17px"></div>
+          </div>
+        </div>
+        <!-- Tier 2 -->
+        <div class="tier-2">
+          <div class="frosting"><div class="frosting-wave"></div></div>
+          <div class="drips">
+            <div class="drip" style="height:16px"></div>
+            <div class="drip" style="height:22px"></div>
+            <div class="drip" style="height:12px"></div>
+            <div class="drip" style="height:19px"></div>
+            <div class="drip" style="height:14px"></div>
+          </div>
+        </div>
+        <!-- Tier 3 (base) -->
+        <div class="tier-3">
+          <div class="frosting"><div class="frosting-wave"></div></div>
+          <div class="drips">
+            <div class="drip" style="height:18px"></div>
+            <div class="drip" style="height:24px"></div>
+            <div class="drip" style="height:14px"></div>
+            <div class="drip" style="height:21px"></div>
+            <div class="drip" style="height:16px"></div>
+            <div class="drip" style="height:20px"></div>
+          </div>
+        </div>
+      </div>
+      <div class="cake-plate"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span class="marquee-item">Custom Wedding Cakes<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Birthday Cakes<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Cupcakes & Mini Cakes<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Fondant Art<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Fresh Ingredients<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Free Delivery Available<span class="marquee-dot"></span></span>
+    <span class="marquee-item">DM to Order on Instagram<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Custom Wedding Cakes<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Birthday Cakes<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Cupcakes & Mini Cakes<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Fondant Art<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Fresh Ingredients<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Free Delivery Available<span class="marquee-dot"></span></span>
+    <span class="marquee-item">DM to Order on Instagram<span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- SPECIALTIES -->
+<section class="specialties section" id="specialties">
+  <div class="spec-header reveal">
+    <div>
+      <div class="section-label">Our Specialties</div>
+      <h2 class="section-title">Made for Every<br><em>Celebration</em></h2>
+    </div>
+    <p style="color:var(--muted);font-size:0.95rem;line-height:1.8;max-width:360px;">Every cake is made to order with premium ingredients and finished with artistic detail.</p>
+  </div>
+  <div class="spec-grid reveal">
+    <div class="spec-card">
+      <span class="spec-emoji">🎂</span>
+      <h3>Birthday Cakes</h3>
+      <p>Custom-designed cakes that make birthdays truly unforgettable — any theme, any size.</p>
+      <span class="spec-tag">Most Popular</span>
+    </div>
+    <div class="spec-card">
+      <span class="spec-emoji">💍</span>
+      <h3>Wedding Cakes</h3>
+      <p>Elegant multi-tier masterpieces, tailored to your wedding theme and color palette.</p>
+      <span class="spec-tag">Signature</span>
+    </div>
+    <div class="spec-card">
+      <span class="spec-emoji">🧁</span>
+      <h3>Cupcakes</h3>
+      <p>Individually decorated cupcakes — perfect for gifting, parties, and celebrations.</p>
+      <span class="spec-tag">Best Seller</span>
+    </div>
+    <div class="spec-card">
+      <span class="spec-emoji">🍰</span>
+      <h3>Custom Creations</h3>
+      <p>Have an idea? We'll bring it to life — 3D cakes, character cakes, photo cakes and more.</p>
+      <span class="spec-tag">On Request</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section section" id="gallery">
+  <div class="reveal">
+    <div class="section-label">Gallery</div>
+    <h2 class="section-title">Baked to <em>Perfection</em></h2>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item gi-1">
+      <div class="cake-visual cv-1">
+        <span class="cake-emoji-big xl">🎂</span>
+        <div class="gallery-label">
+          <span>3-Tier Birthday</span>
+          <small>Custom</small>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item gi-2">
+      <div class="cake-visual cv-2">
+        <span class="cake-emoji-big">🍰</span>
+        <div class="gallery-label">
+          <span>Caramel Drip</span>
+          <small>Signature</small>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item gi-3">
+      <div class="cake-visual cv-3">
+        <span class="cake-emoji-big xl">💍</span>
+        <div class="gallery-label">
+          <span>Wedding Cake</span>
+          <small>Luxury</small>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item gi-4">
+      <div class="cake-visual cv-4">
+        <span class="cake-emoji-big">🧁</span>
+        <div class="gallery-label">
+          <span>Floral Cupcakes</span>
+          <small>Box of 12</small>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item gi-5">
+      <div class="cake-visual cv-5">
+        <span class="cake-emoji-big">🎀</span>
+        <div class="gallery-label">
+          <span>Baby Shower</span>
+          <small>Custom</small>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item gi-6">
+      <div class="cake-visual cv-6">
+        <span class="cake-emoji-big">⭐</span>
+        <div class="gallery-label">
+          <span>Star Fondant</span>
+          <small>Kids Theme</small>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item gi-7">
+      <div class="cake-visual cv-7">
+        <span class="cake-emoji-big">🌸</span>
+        <div class="gallery-label">
+          <span>Floral Bloom</span>
+          <small>Seasonal</small>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2.5rem;" class="reveal">
+    <a href="https://www.instagram.com/dream_cakess22" target="_blank" class="btn-pink" style="display:inline-block;">
+      See More on Instagram 📸
+    </a>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process section" id="process">
+  <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto;">
+    <div class="section-label" style="justify-content:center;">How it Works</div>
+    <h2 class="section-title">From Dream to <em>Delivery</em></h2>
+  </div>
+  <div class="process-steps reveal">
+    <div class="step">
+      <div class="step-num">01</div>
+      <span class="step-icon">💬</span>
+      <h4>Contact Us</h4>
+      <p>Send us a DM on Instagram or fill out our order form with your ideas and occasion details.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <span class="step-icon">✏️</span>
+      <h4>Design Together</h4>
+      <p>We discuss your vision, flavor preferences, and design to create the perfect cake for you.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <span class="step-icon">🎂</span>
+      <h4>We Bake It</h4>
+      <p>Using fresh, quality ingredients, we hand-craft your cake with love and artistry.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <span class="step-icon">🎁</span>
+      <h4>Delivered Fresh</h4>
+      <p>Your perfect cake arrives fresh, beautifully packaged, and ready to delight everyone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials section">
+  <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto 1rem;">
+    <div class="section-label" style="justify-content:center;">Kind Words</div>
+    <h2 class="section-title">Our Customers <em>Love Us</em></h2>
+  </div>
+  <div class="test-grid reveal">
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <p>"The cake was absolutely stunning — it looked even better than the photo! Every guest was amazed and the taste was incredible. Dream Cakes truly lives up to their name."</p>
+      <div class="test-author">
+        <div class="test-avatar">👩</div>
+        <div>
+          <div class="test-name">Ayesha M.</div>
+          <div class="test-loc">Birthday Order · 3-tier Custom</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <p>"Ordered a wedding cake and I couldn't be happier. The attention to detail was extraordinary. My guests are still talking about how beautiful and delicious it was!"</p>
+      <div class="test-author">
+        <div class="test-avatar">👰</div>
+        <div>
+          <div class="test-name">Sara & Ali</div>
+          <div class="test-loc">Wedding Cake · 5-tier</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <p>"Super professional, delivered on time, and the cupcakes were the prettiest things I've ever seen. The kids absolutely loved them. Will 100% order again!"</p>
+      <div class="test-author">
+        <div class="test-avatar">🤱</div>
+        <div>
+          <div class="test-name">Fatima K.</div>
+          <div class="test-loc">Baby Shower · 24 Cupcakes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact section" id="contact">
+  <div class="reveal">
+    <div class="section-label">Order Now</div>
+    <h2 class="section-title">Let's Create Your<br><em>Dream Cake</em></h2>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <p>Ready to order? Reach out through Instagram DM or fill in the form and we'll get back to you within 24 hours.</p>
+      <div class="contact-cards">
+        <a class="contact-card" href="https://www.instagram.com/dream_cakess22" target="_blank">
+          <div class="cc-icon">📸</div>
+          <div class="cc-text">
+            <span>Instagram (DM to Order)</span>
+            <p>@dream_cakess22</p>
+          </div>
+        </a>
+        <a class="contact-card" href="https://wa.me/923445567720" target="_blank">
+          <div class="cc-icon">📞</div>
+          <div class="cc-text">
+            <span>WhatsApp / Call</span>
+            <p>0344 5567720</p>
+          </div>
+        </a>
+        <div class="contact-card">
+          <div class="cc-icon">📍</div>
+          <div class="cc-text">
+            <span>Location</span>
+            <p>Azad Kashmir, Pakistan</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="cc-icon">⏰</div>
+          <div class="cc-text">
+            <span>Order Lead Time</span>
+            <p>3–5 days advance notice</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="order-form reveal">
+      <h3>Place Your Order 🎂</h3>
+      <div class="frow">
+        <div class="fgroup">
+          <label>Your Name</label>
+          <input type="text" placeholder="e.g. Ayesha">
+        </div>
+        <div class="fgroup">
+          <label>WhatsApp Number</label>
+          <input type="tel" placeholder="+92...">
+        </div>
+      </div>
+      <div class="fgroup">
+        <label>Cake Type</label>
+        <select>
+          <option value="">Select cake type...</option>
+          <option>Birthday Cake</option>
+          <option>Wedding Cake</option>
+          <option>Cupcakes</option>
+          <option>Baby Shower Cake</option>
+          <option>Anniversary Cake</option>
+          <option>Custom / Special Order</option>
+        </select>
+      </div>
+      <div class="frow">
+        <div class="fgroup">
+          <label>Occasion Date</label>
+          <input type="date">
+        </div>
+        <div class="fgroup">
+          <label>Number of Servings</label>
+          <select>
+            <option>10–20 servings</option>
+            <option>20–30 servings</option>
+            <option>30–50 servings</option>
+            <option>50–100 servings</option>
+            <option>100+ servings</option>
+          </select>
+        </div>
+      </div>
+      <div class="fgroup">
+        <label>Your Cake Dream 🌸</label>
+        <textarea rows="4" placeholder="Describe your theme, colors, flavors, or any special requests..."></textarea>
+      </div>
+      <button type="button" class="btn-pink" id="orderBtn" style="width:100%;border:none;cursor:pointer;">
+        Send My Order Request ✨
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">Dream Cakes</div>
+      <div class="tagline">Handcrafted with love</div>
+      <p>Custom cakes baked fresh for every special moment. Based in Azad Kashmir, delivering sweetness to your door.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Cakes</h4>
+      <ul>
+        <li><a href="#specialties">Birthday Cakes</a></li>
+        <li><a href="#specialties">Wedding Cakes</a></li>
+        <li><a href="#specialties">Cupcakes</a></li>
+        <li><a href="#specialties">Custom Orders</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#contact">Order Now</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/dream_cakess22" target="_blank">Instagram</a></li>
+        <li><a href="https://wa.me/923445567720" target="_blank">WhatsApp</a></li>
+        <li><a href="#contact">Email Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Dream Cakes — All rights reserved 🍰</p>
+    <div class="social-links">
+      <a class="social-link" href="https://www.instagram.com/dream_cakess22" target="_blank">📸</a>
+      <a class="social-link" href="https://wa.me/923445567720" target="_blank">💬</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/923445567720" target="_blank" id="waFloat" style="
+  position:fixed; bottom:28px; right:28px; z-index:999;
+  width:58px; height:58px;
+  background:#25D366;
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.6rem;
+  box-shadow:0 6px 24px rgba(37,211,102,0.4);
+  text-decoration:none;
+  animation:waPulse 2.5s ease-in-out infinite;
+  transition:transform 0.2s;
+" title="Order on WhatsApp">💬</a>
+<style>
+@keyframes waPulse {
+  0%,100%{box-shadow:0 6px 24px rgba(37,211,102,0.4)}
+  50%{box-shadow:0 6px 40px rgba(37,211,102,0.7)}
+}
+#waFloat:hover{transform:scale(1.12);}
+</style>
+
+<script>
+  // Cursor
+  const cur = document.getElementById('cur');
+  const curR = document.getElementById('curR');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animCursor() {
+    rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
+    if (cur) { cur.style.left = mx + 'px'; cur.style.top = my + 'px'; }
+    if (curR) { curR.style.left = rx + 'px'; curR.style.top = ry + 'px'; }
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+  document.querySelectorAll('a,button,.spec-card,.test-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { if(cur){cur.style.width='18px';cur.style.height='18px';} });
+    el.addEventListener('mouseleave', () => { if(cur){cur.style.width='10px';cur.style.height='10px';} });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('up'), 0);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Nav shadow
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').style.boxShadow =
+      window.scrollY > 20 ? '0 4px 30px rgba(90,50,30,0.08)' : 'none';
+  });
+
+  // Order button
+  document.getElementById('orderBtn').addEventListener('click', function() {
+    const name = document.querySelector('.order-form input[type="text"]').value;
+    if (!name.trim()) { this.textContent = 'Please enter your name first!'; setTimeout(() => this.textContent = 'Send My Order Request ✨', 2000); return; }
+    this.textContent = 'Order Sent! We\'ll DM you soon 🎂';
+    this.style.background = '#7AB87A';
+    setTimeout(() => { this.textContent = 'Send My Order Request ✨'; this.style.background = ''; }, 3500);
+  });
+</script>
+</body>
+</html>
